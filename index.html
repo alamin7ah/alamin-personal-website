@@ -67,7 +67,7 @@
     .contact-box{padding:28px 22px;background:linear-gradient(135deg,#0d3b29,#0a2e21);border:1px solid #2ee59d44;border-radius:25px;box-shadow:var(--shadow);text-align:center}
     .contact-box h2{font-size:clamp(30px,7vw,43px);margin:8px 0}.contact-box>p{color:var(--muted);margin-bottom:22px}
     .social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.social-link{padding:11px 15px;border:1px solid var(--line);background:#ffffff08;border-radius:12px;font-size:13px;font-weight:700;transition:.2s}
-    .social-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+    .social-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}.contact-feedback{min-height:22px;margin-top:10px;color:var(--accent);font-size:13px}
     footer{padding:30px 0;text-align:center;color:#829c8e;font-size:12px}footer .footer-logo{color:var(--white);font-size:21px;font-weight:800;margin-bottom:5px}footer .footer-logo span{color:var(--accent)}
     /* Lightweight side-to-side scroll reveal: transform only, no scroll event listener */
     .reveal{opacity:0;transform:translate3d(var(--reveal-x,0),0,0);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform,opacity}
@@ -179,11 +179,19 @@
         <span class="section-label">LET'S CONNECT</span><h2>Let's stay connected.</h2>
         <p>Thanks for visiting my little corner of the internet. Feel free to say hello!</p>
         <div class="social-links">
+          <!-- Contact details stay inside link destinations; only button labels are visible. -->
           <a class="social-link" href="https://www.facebook.com/alamin.7ah" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a class="social-link" href="https://www.instagram.com/alamin.7ah/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a class="social-link" href="https://t.me/alamin7ah" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+          <a class="social-link" href="https://wa.me/8801618281457" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a class="social-link" href="tel:+8801618281457">Call ☎</a>
+          <a class="social-link" href="mailto:alamin.7ah@gmail.com">Gmail ✉</a>
+          <a class="social-link" href="https://www.tiktok.com/@_alamin.ahmed" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+          <a class="social-link" href="https://imo.im/" target="_blank" rel="noopener noreferrer">Imo ↗</a>
           <a class="social-link" href="https://github.com/alamin7ah" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="social-link" href="mailto:your-email@example.com">Email ↗</a>
+          <button class="social-link" id="freeFireButton" type="button">Free Fire UID ⧉</button>
         </div>
+        <p class="contact-feedback" id="contactFeedback" aria-live="polite"></p>
         <p class="hand" style="margin-top:25px">Have a beautiful day! ☘</p>
       </div>
     </div></section>
@@ -194,6 +202,18 @@
   <script>
     // Copyright year
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy game UID without displaying it on the page.
+    const freeFireButton = document.getElementById('freeFireButton');
+    const contactFeedback = document.getElementById('contactFeedback');
+    freeFireButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('7058691409');
+        contactFeedback.textContent = 'Free Fire UID copied!';
+      } catch {
+        contactFeedback.textContent = 'Copy is unavailable in this browser.';
+      }
+    });
 
     // Accessible mobile dropdown menu
     const menuToggle = document.getElementById('menuToggle');
