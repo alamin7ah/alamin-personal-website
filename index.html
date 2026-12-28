@@ -17,7 +17,7 @@
     .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
     h1{font-size:clamp(48px,8vw,88px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
-    h1 em{font-style:normal;color:var(--green)}.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:650px}
+    h1 em{font-style:normal;color:var(--green)}.typing-line{display:inline-block;min-height:1.08em}.typing-text{color:var(--green)}.typing-cursor{display:inline-block;width:3px;height:.82em;margin-left:5px;vertical-align:-.04em;background:var(--green);animation:cursorBlink .8s steps(2,start) infinite}@keyframes cursorBlink{to{visibility:hidden}}.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:650px}
     .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{padding:12px 19px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s}
     .btn.primary{background:var(--green);color:#04130b;border-color:var(--green)}.btn:hover{transform:translateY(-2px);border-color:var(--green)}
     section{padding:70px 0;border-top:1px solid #ffffff12}.kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
@@ -45,7 +45,7 @@
       <div class="hero" id="home">
         <div class="avatar"><img src="https://i.postimg.cc/WpDPQ8RH/IMG-20261221-141009-384.jpg" alt="Alamin Ahmed"></div>
         <div class="eyebrow"><span class="dot"></span> Welcome to my corner of the web</div>
-        <h1>Hi, I'm Alamin.<br>I build <em>digital things.</em></h1>
+        <h1>Hi, I'm Alamin.<br>I build <span class="typing-line"><em class="typing-text" id="typing-text">digital things.</em><span class="typing-cursor" aria-hidden="true"></span></span></h1>
         <p class="lead">I enjoy turning ideas into useful apps and thoughtful web experiences. This is where I share what I'm building and what I'm exploring.</p>
         <div class="actions"><a class="btn primary" href="#projects">Explore my work ↘</a><a class="btn" href="https://github.com/alamin7ah" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
       </div>
@@ -66,6 +66,25 @@
     </main>
     <footer><span>© <span id="year"></span> Alamin Ahmed</span><span>Made with curiosity and care.</span></footer>
   </div>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (() => {
+      const target = document.getElementById('typing-text');
+      if (!target) return;
+      const words = ['digital things.', 'mobile apps.', 'web experiences.', 'creative ideas.'];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let wordIndex = 0, charIndex = words[0].length, deleting = false;
+      const tick = () => {
+        const word = words[wordIndex];
+        if (deleting) { charIndex--; target.textContent = word.slice(0, charIndex); }
+        else { charIndex++; target.textContent = word.slice(0, charIndex); }
+        let delay = deleting ? 42 : 78;
+        if (!deleting && charIndex === word.length) { deleting = true; delay = 1500; }
+        else if (deleting && charIndex === 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; delay = 260; }
+        window.setTimeout(tick, delay);
+      };
+      window.setTimeout(tick, 900);
+    })();
+  </script>
 </body>
 </html>
