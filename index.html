@@ -99,9 +99,9 @@
 
   
     /* Fixed full-viewport background photo: stays locked while the page scrolls */
-    html,body{min-height:100%;background:transparent}
+    html,body{min-height:100%;background:#ffffff}
     body{position:relative;isolation:isolate}
-    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.60),rgba(255,255,255,.60)),url("https://i.postimg.cc/3NvJnzDW/Screenshot-20261228-172434.jpg");background-size:cover;background-position:center center;background-repeat:no-repeat}
+    body::before{display:none}
 
 
   
