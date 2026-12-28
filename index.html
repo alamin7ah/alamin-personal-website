@@ -104,6 +104,22 @@
     body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.60),rgba(255,255,255,.60)),url("https://i.postimg.cc/3NvJnzDW/Screenshot-20261228-172434.jpg");background-size:cover;background-position:center center;background-repeat:no-repeat}
 
 
+  
+    /* Improve text contrast over the fixed photo background */
+    :root{--white:#17231d;--muted:#46534c}
+    body{color:#17231d}
+    .hero-content,.section-heading,.about-text{ text-shadow:0 1px 2px rgba(255,255,255,.92),0 0 12px rgba(255,255,255,.72)}
+    .hero-description,.section-heading p,.about-text,.feature-item,.hobby-card p,.memory-card p{color:#35443c;font-weight:500}
+    .welcome,.section-label,.memory-date{color:#087448;text-shadow:0 1px 3px rgba(255,255,255,.95)}
+    h1,.section-heading h2,.contact-box h2,.info-card strong,.hobby-card h3,.feature-card h3,.memory-card h3{color:#14231b;text-shadow:0 1px 3px rgba(255,255,255,.95)}
+    .info-card,.hobby-card,.feature-card,.memory-card,.contact-box{background:rgba(247,249,247,.94);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+    .navbar{background:rgba(255,255,255,.96)}
+    .nav-links{background:rgba(248,250,248,.98)}
+    .nav-links a{color:#35443c}
+    .social-link{background:rgba(255,255,255,.96);color:#17231d}
+    .contact-box>p{color:#46534c}
+    footer{color:#46534c;text-shadow:0 1px 3px rgba(255,255,255,.95)}
+
   </style>
 </head>
 <body>
