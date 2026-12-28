@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="The personal website of Alamin Ahmed — building digital products, apps and web experiences.">
+  <title>Alamin Ahmed — Personal Website</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07110d;--panel:#0d1b14;--panel2:#10251a;--green:#20d68a;--muted:#a3b6aa;--line:#1d3528;--white:#f2faf5}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#123522 0,transparent 38%),var(--bg);color:var(--white);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:20px}.brand span{color:var(--green)}
+    nav{display:flex;gap:28px;color:var(--muted);font-size:14px}nav a:hover,.text-link:hover{color:var(--green)}
+    .hero{min-height:590px;display:grid;align-content:center;padding:82px 0 96px;max-width:850px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
+    h1{font-size:clamp(48px,8vw,88px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+    h1 em{font-style:normal;color:var(--green)}.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:650px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{padding:12px 19px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:var(--green);color:#04130b;border-color:var(--green)}.btn:hover{transform:translateY(-2px);border-color:var(--green)}
+    section{padding:70px 0;border-top:1px solid #ffffff12}.kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    h2{font-size:clamp(30px,5vw,44px);letter-spacing:-.05em;line-height:1.15;margin:10px 0 22px}
+    .about{max-width:720px;color:var(--muted);font-size:17px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+    .card{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#102219,#0a1710);min-height:205px;transition:.2s}
+    .card:hover{transform:translateY(-4px);border-color:#20d68a88}.card .num{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.12em}
+    .card h3{font-size:22px;letter-spacing:-.03em;margin:12px 0 8px}.card p{color:var(--muted);margin:0 0 18px;font-size:14px}
+    .text-link{color:var(--green);font-weight:700;font-size:14px}
+    .contact-box{padding:32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(120deg,#10251a,#0b1710);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .contact-box p{color:var(--muted);margin:0}.contact-box h2{margin-bottom:8px}
+    footer{padding:28px 0;color:#82988a;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:650px){nav{gap:14px;font-size:12px}.hero{min-height:520px;padding:70px 0}.cards{grid-template-columns:1fr}section{padding:56px 0}.wrap{width:min(100% - 32px,1080px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#home">Alamin<span>.</span></a>
+      <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main>
+      <div class="hero" id="home">
+        <div class="eyebrow"><span class="dot"></span> Welcome to my corner of the web</div>
+        <h1>Hi, I'm Alamin.<br>I build <em>digital things.</em></h1>
+        <p class="lead">I enjoy turning ideas into useful apps and thoughtful web experiences. This is where I share what I'm building and what I'm exploring.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Explore my work ↘</a><a class="btn" href="https://github.com/alamin7ah" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
+      </div>
+      <section id="about">
+        <div class="kicker">A little about me</div><h2>Curious by nature.<br>Builder by choice.</h2>
+        <p class="about">I'm Alamin Ahmed. I like experimenting with technology, creating digital products, and improving the small details that make an experience feel right. I'm always learning, building, and looking for the next idea worth bringing to life.</p>
+      </section>
+      <section id="projects">
+        <div class="kicker">Selected work</div><h2>Things I'm building</h2>
+        <div class="cards">
+          <article class="card"><div class="num">01 / COMMUNICATION</div><h3>Duo Talk</h3><p>A personal messaging and calling app project focused on bringing conversations together in one place.</p><a class="text-link" href="https://github.com/alamin7ah/our-talk-app" target="_blank" rel="noopener noreferrer">View repository ↗</a></article>
+          <article class="card"><div class="num">02 / ENTERTAINMENT</div><h3>MovieCanvas</h3><p>A web project exploring a clean way to discover and organize movie-related links and media.</p><a class="text-link" href="https://moviecanvas.pages.dev/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="contact-box"><div><div class="kicker">Get in touch</div><h2>Have an idea?</h2><p>Feel free to connect with me on GitHub.</p></div><a class="btn primary" href="https://github.com/alamin7ah" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></div>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> Alamin Ahmed</span><span>Made with curiosity and care.</span></footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
