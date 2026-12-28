@@ -72,7 +72,6 @@
       const target = document.getElementById('typing-text');
       if (!target) return;
       const words = ['digital things.', 'mobile apps.', 'web experiences.', 'creative ideas.'];
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       let wordIndex = 0, charIndex = words[0].length, deleting = false;
       const tick = () => {
         const word = words[wordIndex];
@@ -83,7 +82,8 @@
         else if (deleting && charIndex === 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; delay = 260; }
         window.setTimeout(tick, delay);
       };
-      window.setTimeout(tick, 900);
+      target.textContent = '';
+      window.setTimeout(tick, 500);
     })();
   </script>
 </body>
